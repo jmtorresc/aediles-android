@@ -7,7 +7,7 @@ Funciones:
 • Una bandeja de entrada personal para apuntar ideas al momento, también desde «Compartir» en otras aplicaciones
 • Un planificador con agenda y vista de mes de todas las tarjetas con fecha
 • Campos personalizados, plantillas de tarjeta y de tablero, y tarjetas espejo que muestran la misma tarjeta en varios tableros
-• Importación de tus tableros de Trello
+• Importación de tableros desde un fichero exportado
 • Los cambios de los demás aparecen al instante y los avisos llegan al dispositivo
 • Funciona sin conexión: los cambios se envían al volver la conexión
 • Color dinámico, tema oscuro e idioma de la aplicación
@@ -17,5 +17,7 @@ Privacidad y seguridad:
 • La sesión se cifra con una clave del almacén de claves de Android
 • Tus tableros se quedan en tu servidor y en tu dispositivo, sin anuncios ni rastreadores
 • En la pantalla de bloqueo, los avisos no muestran ningún contenido
+• Puedes denunciar contenido y bloquear a otras personas
+• Puedes borrar tus datos o eliminar tu cuenta cuando quieras desde Ajustes
 
 Aediles necesita una cuenta en un servidor de Aediles. Es software libre (GPL-3.0-or-later).

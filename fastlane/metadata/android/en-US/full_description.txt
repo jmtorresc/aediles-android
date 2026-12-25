@@ -7,7 +7,7 @@ Features:
 • A personal inbox to capture ideas quickly, also from “Share” in other apps
 • A planner with an agenda and a month view of every card with a date
 • Custom fields, card and board templates, and mirror cards that show the same card on several boards
-• Import your Trello boards
+• Import boards from an exported file
 • Changes made by others appear at once, and notifications reach the device
 • Works offline: changes are sent when the connection comes back
 • Dynamic color, dark theme and app language
@@ -17,5 +17,7 @@ Privacy and security:
 • The session is encrypted with a key from the Android Keystore
 • Your boards stay on your server and on your device, with no ads or trackers
 • Notifications on the lock screen don’t show any content
+• You can report content and block other people
+• You can erase your data or delete your account whenever you like from Settings
 
 Aediles needs an account on an Aediles server. It is free software (GPL-3.0-or-later).
