@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="new_card"
+        android:shortcutLongLabel="@string/shortcut_new_card_long"
+        android:shortcutShortLabel="@string/shortcut_new_card">
+        <intent
+            android:action="com.jamonete.aediles.NEW_CARD"
+            android:targetClass="com.jamonete.aediles.ui.MainActivity"
+            android:targetPackage="com.jamonete.aediles" />
+    </shortcut>
+</shortcuts>

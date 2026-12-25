@@ -1,0 +1,1 @@
+Primera versión de Aediles para Android: tableros con listas y tarjetas, bandeja de entrada personal (también desde «Compartir»), planificador, campos personalizados, plantillas, tarjetas espejo, importación de Trello y automatizaciones. Funciona sin conexión y muestra al instante los cambios de los demás.

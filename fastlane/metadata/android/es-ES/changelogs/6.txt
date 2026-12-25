@@ -1,0 +1,1 @@
+Portadas con imagen: elige una imagen adjunta como portada de la tarjeta, encima del título o de fondo de toda la tarjeta. La primera imagen que se adjunta pasa a ser la portada, como en Trello, y se ve en el tablero también sin conexión.

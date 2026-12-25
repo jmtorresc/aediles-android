@@ -1,0 +1,1 @@
+Accessibility and polish: TalkBack reads switches, templates, overdue cards and menus better; better contrast in dark mode; large text no longer overflows; the card panel on tablets is tinted, and observers no longer see options they cannot use.

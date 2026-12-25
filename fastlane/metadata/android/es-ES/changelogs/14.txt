@@ -1,0 +1,1 @@
+Editor de texto con barra de formato en descripciones y comentarios, con el formato a la vista al escribir. Reordena las listas en el móvil: mantén pulsada la cabecera de una y el tablero se aleja. Mira imágenes, PDF y textos adjuntos dentro de la aplicación; los demás se abren en su aplicación, tras preguntarte.

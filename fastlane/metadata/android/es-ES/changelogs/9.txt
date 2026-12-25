@@ -1,0 +1,1 @@
+Tableros y listas: filtro del tablero con la sintaxis de la búsqueda; ordenar, mover o archivar todas las tarjetas de una lista, copiarla y plegarla; límite de tarjetas por lista; papelera para restaurar tarjetas borradas; suma de un campo de número en las listas y en las estadísticas, y más ajustes del tablero.

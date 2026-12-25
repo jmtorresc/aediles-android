@@ -1,0 +1,21 @@
+Aediles guarda tus tareas en tableros con listas y tarjetas, compartidos con las personas con las que trabajas. Se conecta a un servidor de Aediles, el de tu organización o el tuyo, y guarda una copia de tus tableros en el dispositivo para que sigas trabajando sin conexión.
+
+Funciones:
+• Tableros con una lista por página en el móvil y varias en columnas en la tableta; las tarjetas y las listas se mueven arrastrándolas
+• En la tableta, la tarjeta se abre en un panel al lado del tablero, con atajos de teclado y arrastre de texto desde otras aplicaciones en pantalla dividida
+• Etiquetas, fechas de vencimiento con recordatorio, checklists, miembros, portadas, adjuntos, comentarios y reacciones
+• Una bandeja de entrada personal para apuntar ideas al momento, también desde «Compartir» en otras aplicaciones
+• Un planificador con agenda y vista de mes de todas las tarjetas con fecha
+• Campos personalizados, plantillas de tarjeta y de tablero, y tarjetas espejo que muestran la misma tarjeta en varios tableros
+• Importación de tus tableros de Trello
+• Los cambios de los demás aparecen al instante y los avisos llegan al dispositivo
+• Funciona sin conexión: los cambios se envían al volver la conexión
+• Color dinámico, tema oscuro e idioma de la aplicación
+
+Privacidad y seguridad:
+• Inicias sesión con el navegador: la aplicación nunca ve tu contraseña
+• La sesión se cifra con una clave del almacén de claves de Android
+• Tus tableros se quedan en tu servidor y en tu dispositivo, sin anuncios ni rastreadores
+• En la pantalla de bloqueo, los avisos no muestran ningún contenido
+
+Aediles necesita una cuenta en un servidor de Aediles. Es software libre (GPL-3.0-or-later).

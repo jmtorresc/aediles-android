@@ -1,0 +1,1 @@
+First version of Aediles for Android: boards with lists and cards, a personal inbox (also from “Share”), a planner, custom fields, templates, mirror cards, Trello import and automations. It works offline and shows changes made by others at once.

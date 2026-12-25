@@ -1,0 +1,21 @@
+Aediles keeps your tasks in boards made of lists and cards, shared with the people you work with. It connects to an Aediles server, your organization’s or your own, and keeps a copy of your boards on the device, so you can keep working without a connection.
+
+Features:
+• Boards with one list per page on phones and several side by side on tablets; drag cards and lists to move them
+• On tablets, cards open in a pane next to the board, with keyboard shortcuts and drag and drop of text from other apps in split screen
+• Labels, due dates with reminders, checklists, members, covers, attachments, comments and reactions
+• A personal inbox to capture ideas quickly, also from “Share” in other apps
+• A planner with an agenda and a month view of every card with a date
+• Custom fields, card and board templates, and mirror cards that show the same card on several boards
+• Import your Trello boards
+• Changes made by others appear at once, and notifications reach the device
+• Works offline: changes are sent when the connection comes back
+• Dynamic color, dark theme and app language
+
+Privacy and security:
+• You sign in through your browser: the app never sees your password
+• The session is encrypted with a key from the Android Keystore
+• Your boards stay on your server and on your device, with no ads or trackers
+• Notifications on the lock screen don’t show any content
+
+Aediles needs an account on an Aediles server. It is free software (GPL-3.0-or-later).

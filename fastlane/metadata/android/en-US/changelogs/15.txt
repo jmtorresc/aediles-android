@@ -1,0 +1,1 @@
+Invitations to a board or a workspace now arrive as a notification, and you can accept or decline them from the list. Invite someone by their @username, as well as by email. When adding a blocker, filter the cards by board: all of them, this one or another one.

@@ -1,0 +1,1 @@
+Boards and lists: filter a board with the search syntax; sort, move or archive all the cards of a list, copy it and collapse it; card limit per list; trash to restore deleted cards; add up a number field in the lists and in the statistics, and more board settings.

@@ -1,0 +1,1 @@
+Image covers: choose an attached image as the card cover, above the title or as the background of the whole card. The first image attached becomes the cover, as in Trello, and it is shown on the board also offline.

@@ -1,0 +1,1 @@
+Menú en cada espacio de trabajo: quienes lo administran pueden eliminarlo, con sus tableros, y abrir sus ajustes en la web.

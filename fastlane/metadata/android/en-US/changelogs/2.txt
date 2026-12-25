@@ -1,0 +1,1 @@
+Tablet layout: several lists side by side, drag between them and cards in a side panel. Board backgrounds with any color or a photo of your own. Trello exports are uploaded compressed, and a file too large for the server shows a clear message instead of closing the app.

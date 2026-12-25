@@ -1,0 +1,1 @@
+Bloqueo con huella, cara o PIN. Comparte fotos y ficheros con Aediles para adjuntarlos a una tarjeta o a la bandeja. Papelera para restaurar tableros borrados durante 90 días, exportación de tableros en JSON o CSV y convertir un elemento de checklist en tarjeta, también sin conexión.

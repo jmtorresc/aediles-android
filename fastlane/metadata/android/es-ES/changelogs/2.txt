@@ -1,0 +1,1 @@
+Interfaz de tableta: varias listas a la vez, arrastre entre ellas y tarjetas en un panel lateral. Fondos de tablero con cualquier color o una foto propia. Las exportaciones de Trello se suben comprimidas, y un fichero demasiado grande para el servidor da un mensaje claro en lugar de cerrar la aplicación.

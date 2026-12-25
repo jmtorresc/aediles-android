@@ -1,0 +1,1 @@
+Números cortos de tarjeta (#42) que enlazan desde comentarios y descripciones. Búsqueda con filtros (etiqueta:, miembro:, vence:hoy…), también sin conexión, y búsquedas guardadas. Botones de automatización, quién más ve el tablero, teñir la aplicación con el fondo del tablero y una galería de ilustraciones.

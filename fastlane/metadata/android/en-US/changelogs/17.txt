@@ -1,0 +1,4 @@
+• The app no longer closes when the connection drops halfway.
+• When you sign in with another account, nothing from the previous one is sent.
+• If sharing files fails, trying again does not duplicate them.
+• Notifications marked as read offline stay read.

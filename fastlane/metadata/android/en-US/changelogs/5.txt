@@ -1,0 +1,1 @@
+Card dependencies (“blocked by”), also across boards and offline. Board statistics with cards per list, label and person and weekly progress. Table view of a board or a whole workspace, with bulk actions.

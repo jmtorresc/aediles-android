@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de notificación: el edil entre dos paneles (el simbólico de GNOME), monocromo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1,5.6C1,5.3 1.15,5.1 1.4,5L3.5,4.1C3.75,4 4,4.15 4,4.45V12.05C4,12.35 3.85,12.55 3.6,12.65L1.5,13.9C1.25,14 1,13.85 1,13.55Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M15,5.6C15,5.3 14.85,5.1 14.6,5L12.5,4.1C12.25,4 12,4.15 12,4.45V12.05C12,12.35 12.15,12.55 12.4,12.65L14.5,13.9C14.75,14 15,13.85 15,13.55Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M8,1A2,2 0,1 1,8,5A2,2 0,1 1,8,1Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M5,15V8.5C5,6.9 6.3,6 8,6C9.7,6 11,6.9 11,8.5V15ZM6.3,6.75L7.45,6.25L11,11.05V12.75Z" />
+</vector>

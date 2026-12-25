@@ -1,0 +1,1 @@
+Short card numbers (#42) that link from comments and descriptions. Search with filters (label:, member:, due:today…), also offline, and saved searches. Automation buttons, who else is viewing a board, tinting the app with the board background and a gallery of illustrations.

@@ -1,0 +1,1 @@
+Plantillas e importación: las plantillas de tablero tienen su propia sección en cada espacio; crear un tablero desde una plantilla incluida (Kanban, proyecto de software, planificación semanal, lanzamiento, viaje o lecturas), e importar la exportación de un tablero de Aediles o una hoja de cálculo en CSV, además de Trello.

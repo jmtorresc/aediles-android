@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Azul de la pared del logotipo (docs/diseno.md#marca-y-logotipo) -->
+    <color name="ic_launcher_background">#3A79A5</color>
+</resources>

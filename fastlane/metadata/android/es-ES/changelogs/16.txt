@@ -1,0 +1,1 @@
+Los comunicados de quien administra el servidor, por ejemplo antes de un mantenimiento, llegan como aviso y se leen enteros en la lista.

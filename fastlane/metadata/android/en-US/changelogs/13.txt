@@ -1,0 +1,1 @@
+Inviting people to a board: from its Members dialog, add people from the workspace or invite them by email with a role. The link is valid for 7 days and also works for people without an account.

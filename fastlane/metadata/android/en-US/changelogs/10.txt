@@ -1,0 +1,1 @@
+Templates and import: board templates have their own section in each workspace; create a board from a built-in template (Kanban, software project, weekly planning, launch, trip or reading list), and import an Aediles board export or a CSV spreadsheet, as well as Trello.

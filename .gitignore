@@ -1,0 +1,28 @@
+.gradle/
+.kotlin/
+build/
+/local.properties
+/captures/
+.idea/
+*.iml
+.cxx/
+/dist/
+
+# Secretos y claves: nunca en el repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+!**/debug.keystore.example
+
+# Editores y sistema
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

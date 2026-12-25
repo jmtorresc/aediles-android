@@ -1,0 +1,4 @@
+• La aplicación ya no se cierra si se corta la conexión a medias.
+• Al entrar con otra cuenta no se envía nada de la anterior.
+• Si falla al compartir ficheros, reintentarlo no los duplica.
+• Los avisos marcados como leídos sin conexión siguen leídos.

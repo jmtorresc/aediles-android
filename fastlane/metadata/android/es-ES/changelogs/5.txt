@@ -1,0 +1,1 @@
+Dependencias entre tarjetas («bloqueada por»), también entre tableros y sin conexión. Estadísticas del tablero con tarjetas por lista, etiqueta y persona y la evolución semanal. Vista de tabla de un tablero o de todo un espacio, con acciones en bloque.

@@ -1,0 +1,1 @@
+A menu on each workspace: administrators can delete it, with its boards, and open its settings on the web.

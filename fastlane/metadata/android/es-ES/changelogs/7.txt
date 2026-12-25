@@ -1,0 +1,1 @@
+Los cambios de los demás vuelven a llegar al momento cuando la aplicación se abrió sin conexión y el servidor vuelve a responder.

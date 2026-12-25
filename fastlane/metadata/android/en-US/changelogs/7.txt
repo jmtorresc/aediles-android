@@ -1,0 +1,1 @@
+Changes made by others appear in real time again when the app was opened without a connection and the server becomes reachable.

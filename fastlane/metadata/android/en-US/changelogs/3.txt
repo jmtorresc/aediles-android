@@ -1,0 +1,1 @@
+Lock the app with your fingerprint, face or PIN. Share photos and files to Aediles to attach them to a card or the inbox. Restore deleted boards for 90 days, export boards as JSON or CSV and turn a checklist item into a card, also offline.

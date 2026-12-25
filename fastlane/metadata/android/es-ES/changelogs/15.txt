@@ -1,0 +1,1 @@
+Las invitaciones a un tablero o a un espacio de trabajo llegan como aviso, y se aceptan o se rechazan desde la lista. Invita a alguien por su @usuario, además de por correo. Al añadir un bloqueo, filtra las tarjetas por tablero: todos, este u otro concreto.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo único que se puede compartir con otra aplicación: los adjuntos descargados para abrirlos -->
+<paths>
+    <cache-path
+        name="opened"
+        path="opened-files/" />
+</paths>

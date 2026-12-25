@@ -1,0 +1,1 @@
+Text editor with a formatting toolbar for descriptions and comments, with the formatting visible as you type. Reorder lists on a phone: touch and hold a list header and the board zooms out. View attached images, PDF files and texts inside the app; other files open in their default app after asking.

@@ -1,0 +1,1 @@
+Accesibilidad y pulido: TalkBack lee mejor interruptores, plantillas, tarjetas vencidas y menús; mejor contraste en el modo oscuro; el texto grande ya no se sale; el panel de la tarjeta en tableta se tiñe, y los observadores ya no ven opciones que no pueden usar.
