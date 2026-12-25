@@ -160,7 +160,18 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
                         modifier = Modifier.clickable { CustomTabsIntent.Builder().build().launchUrl(context, url.toUri()) },
                     )
                 }
-                // En la web, con la contraseña (Google Play exige poder pedirlo desde la aplicación)
+                // En la web, con la contraseña (Google Play exige poder pedirlo desde la aplicación):
+                // borrar los datos sin cerrar la cuenta, o eliminarla entera
+                item {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.erase_data), color = MaterialTheme.colorScheme.error) },
+                        supportingContent = { Text(stringResource(R.string.erase_data_description)) },
+                        trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
+                        modifier = Modifier.clickable {
+                            CustomTabsIntent.Builder().build().launchUrl(context, "$url#borrar-datos".toUri())
+                        },
+                    )
+                }
                 item {
                     ListItem(
                         headlineContent = { Text(stringResource(R.string.delete_account), color = MaterialTheme.colorScheme.error) },
