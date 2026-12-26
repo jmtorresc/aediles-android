@@ -28,6 +28,10 @@ def icon(size: int) -> Image.Image:
     background = re.search(r'name="ic_launcher_background">(#[0-9A-Fa-f]{6})<', (RES / 'values' / 'ic_launcher.xml').read_text())
     canvas = Image.new('RGBA', (size, size), hex_color(background.group(1)) + (255,))
     foreground = Image.open(RES / 'mipmap-xxxhdpi' / 'ic_launcher_foreground.png').convert('RGBA')
+    # El emblema ocupa los 72 dp centrales de los 108 de la capa: se recorta a 80 dp para que
+    # en la ficha llene el icono (90 %) en vez de quedarse en dos tercios.
+    margin = round(foreground.width * 14 / 108)
+    foreground = foreground.crop((margin, margin, foreground.width - margin, foreground.height - margin))
     canvas.alpha_composite(foreground.resize((size, size), Image.LANCZOS))
     return canvas
 
@@ -42,7 +46,7 @@ def rounded(image: Image.Image, radius: int) -> Image.Image:
 
 def feature_graphic() -> Image.Image:
     width, height = 1024, 500
-    top, bottom = hex_color('#3a79a5'), hex_color('#1f4f72')
+    top, bottom = hex_color('#4d5f28'), hex_color('#2f3b14')
     graphic = Image.new('RGBA', (width, height))
     draw = ImageDraw.Draw(graphic)
     for y in range(height):
