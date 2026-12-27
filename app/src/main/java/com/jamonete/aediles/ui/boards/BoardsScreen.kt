@@ -86,6 +86,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jamonete.aediles.ui.moderation.openWebPage
 import com.jamonete.aediles.R
 import com.jamonete.aediles.core.Board
 import com.jamonete.aediles.core.DeletedBoard
@@ -506,7 +507,7 @@ private fun WorkspaceHeader(workspace: Workspace, webUrl: String?, online: Boole
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.workspace_settings_web)) },
                             leadingIcon = { Icon(Icons.Outlined.OpenInBrowser, null) },
-                            onClick = { menu = false; CustomTabsIntent.Builder().build().launchUrl(context, url.toUri()) },
+                            onClick = { menu = false; openWebPage(context, url) },
                         )
                     }
                     if (admin) {

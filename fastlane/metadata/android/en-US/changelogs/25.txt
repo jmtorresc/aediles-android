@@ -1,0 +1,2 @@
+Security fixes: turning off the app lock asks for your fingerprint or PIN, notifications hide their content while the lock is on, and signing in to another server clears the saved data.
+In Settings you can hide the list tabs on phones.

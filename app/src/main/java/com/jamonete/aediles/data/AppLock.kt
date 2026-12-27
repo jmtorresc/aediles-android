@@ -37,7 +37,22 @@ class AppLock(private val context: Context) {
         if (!value) _locked.value = false
     }
 
+    /**
+     * Desactivar el bloqueo exige desbloquear antes: la aplicación se bloquea y, si quien la tiene
+     * en la mano se identifica, el bloqueo queda desactivado. Si no, sigue como estaba.
+     */
+    fun requestDisable() {
+        if (!_enabled.value || !available()) return setEnabled(false)
+        disabling = true
+        if (!_locked.value) {
+            lockCount++
+            _locked.value = true
+        }
+    }
+    private var disabling = false
+
     fun onBackground() {
+        disabling = false
         backgroundAt = SystemClock.elapsedRealtime()
     }
 
@@ -51,10 +66,19 @@ class AppLock(private val context: Context) {
     }
 
     fun unlock() {
+        if (disabling) {
+            disabling = false
+            return setEnabled(false)
+        }
         _locked.value = false
     }
 
     companion object {
+        /** Bloqueo activado y con qué desbloquear: lo consultan las notificaciones, sin el grafo. */
+        fun protects(context: Context): Boolean =
+            context.getSharedPreferences("app_lock", Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false) &&
+                context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
+
         /** Tiempo en segundo plano a partir del cual se vuelve a pedir desbloquear. */
         const val LOCK_AFTER_MS = 3 * 60_000L
         private const val KEY_ENABLED = "enabled"

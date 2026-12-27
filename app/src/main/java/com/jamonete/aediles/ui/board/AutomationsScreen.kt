@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import com.jamonete.aediles.ui.moderation.openWebPage
 import com.jamonete.aediles.R
 import com.jamonete.aediles.core.Automation
 import com.jamonete.aediles.core.AutomationRun
@@ -119,7 +120,7 @@ fun AutomationsScreen(session: Session, boardId: String, onBack: () -> Unit) {
         }
     }
 
-    val openWeb = web?.let { url -> { CustomTabsIntent.Builder().build().launchUrl(context, url.toUri()) } }
+    val openWeb = web?.let { url -> { openWebPage(context, url) } }
 
     Scaffold(
         topBar = {

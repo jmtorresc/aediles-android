@@ -1,5 +1,7 @@
 package com.jamonete.aediles.data
 
+import androidx.core.content.edit
+import coil3.SingletonImageLoader
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
@@ -174,14 +176,14 @@ class Session(
         if (freshLogin) {
             val me = AppJson.decodeFromJsonElement(Me.serializer(), api.me())
             account = me
-            if (replica.me?.id != me.id) {
+            // Lo guardado solo vale para la misma cuenta del mismo servidor: otro servidor puede
+            // repetir el id de una cuenta ajena para quedarse con su réplica y su cola
+            if (replica.me?.id != me.id || origin.getString(KEY_SERVER, null) != stored.server) {
                 apply { reset() }
-                backgrounds.clear()
-                covers.clear()
-                textImages.clear()
-                openedFiles.clear()
+                clearCaches()
             }
         }
+        origin.edit { putString(KEY_SERVER, stored.server) }
         unverified = false
         openedFiles.clear()
         loadConfig()
@@ -794,15 +796,29 @@ class Session(
         signedOut = true
         stop()
         apply { reset() }
-        backgrounds.clear()
-        covers.clear()
-        textImages.clear()
-        openedFiles.clear()
+        clearCaches()
         emit(Event.SignedOut)
         withTimeoutOrNull(5_000) { runCatching { api.logout() } }
     }
 
+    /** Imágenes y ficheros descargados de la cuenta, también las miniaturas y avatares de Coil. */
+    private suspend fun clearCaches() {
+        backgrounds.clear()
+        covers.clear()
+        textImages.clear()
+        openedFiles.clear()
+        runCatching {
+            val loader = SingletonImageLoader.get(context)
+            loader.memoryCache?.clear()
+            loader.diskCache?.clear()
+        }
+    }
+
+    /** De qué servidor es la réplica guardada (no es secreto: la dirección ya está en los ajustes). */
+    private val origin = context.getSharedPreferences("replica_origin", Context.MODE_PRIVATE)
+
     private companion object {
+        const val KEY_SERVER = "server"
         /** Cada cuánto se pide `/sync` en primer plano aunque el tiempo real esté conectado. */
         const val PERIODIC_SYNC_MS = 5 * 60_000L
         /** Sin conexión, cada cuánto se vuelve a avisar de que se ve el tablero. */

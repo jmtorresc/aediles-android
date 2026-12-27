@@ -83,6 +83,20 @@ object Notifier {
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notification_public))
             .build()
+        // Con el bloqueo de la aplicación activado, tampoco con el teléfono desbloqueado: el aviso
+        // no enseña el contenido ni deja actuar sobre la tarjeta; al abrirlo se pide desbloquear
+        if (AppLock.protects(context)) {
+            val discreet = NotificationCompat.Builder(context, channel)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(context.getString(R.string.notification_public))
+                .setAutoCancel(true)
+                .setContentIntent(open)
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setPublicVersion(public)
+                .build()
+            runCatching { NotificationManagerCompat.from(context).notify(notification.id, 0, discreet) }
+            return
+        }
         val builder = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(notificationText(context.resources, notification))

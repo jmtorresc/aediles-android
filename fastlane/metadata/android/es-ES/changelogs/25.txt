@@ -1,0 +1,2 @@
+Correcciones de seguridad: desactivar el bloqueo de la aplicación pide la huella o el PIN, las notificaciones no muestran su contenido con el bloqueo activado y al entrar en otro servidor se borran los datos guardados.
+En Ajustes puedes ocultar las pestañas de las listas en el móvil.

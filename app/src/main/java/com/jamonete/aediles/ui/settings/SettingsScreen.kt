@@ -158,7 +158,7 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
                         headlineContent = { Text(stringResource(R.string.password_security)) },
                         supportingContent = { Text(stringResource(R.string.password_security_description)) },
                         trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
-                        modifier = Modifier.clickable { CustomTabsIntent.Builder().build().launchUrl(context, url.toUri()) },
+                        modifier = Modifier.clickable { openWebPage(context, url) },
                     )
                 }
                 // En la web, con la contraseña (Google Play exige poder pedirlo desde la aplicación):
@@ -169,7 +169,7 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
                         supportingContent = { Text(stringResource(R.string.erase_data_description)) },
                         trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
                         modifier = Modifier.clickable {
-                            CustomTabsIntent.Builder().build().launchUrl(context, "$url#borrar-datos".toUri())
+                            openWebPage(context, "$url#borrar-datos")
                         },
                     )
                 }
@@ -179,7 +179,7 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
                         supportingContent = { Text(stringResource(R.string.delete_account_description)) },
                         trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
                         modifier = Modifier.clickable {
-                            CustomTabsIntent.Builder().build().launchUrl(context, "$url#eliminar-cuenta".toUri())
+                            openWebPage(context, "$url#eliminar-cuenta")
                         },
                     )
                 }
@@ -266,7 +266,7 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
                     headlineContent = { Text(stringResource(R.string.app_lock)) },
                     supportingContent = { Text(stringResource(if (lockAvailable) R.string.app_lock_description else R.string.app_lock_unavailable)) },
                     trailingContent = { Switch(checked = lockEnabled && lockAvailable, onCheckedChange = null, enabled = lockAvailable) },
-                    modifier = Modifier.toggleable(value = lockEnabled && lockAvailable, enabled = lockAvailable, role = Role.Switch) { graph.appLock.setEnabled(it) },
+                    modifier = Modifier.toggleable(value = lockEnabled && lockAvailable, enabled = lockAvailable, role = Role.Switch) { if (it) graph.appLock.setEnabled(true) else graph.appLock.requestDisable() },
                 )
             }
 
