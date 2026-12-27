@@ -12,6 +12,7 @@ data class Release(val version: String, val date: LocalDate, @StringRes val note
  * aquí su entrada con un texto `release_notes_X_Y_Z` nuevo (ver Android/README.md).
  */
 val RELEASES = listOf(
+    Release("0.18.0", LocalDate.of(2026, 12, 27), R.string.release_notes_0_18_0),
     Release("0.17.2", LocalDate.of(2026, 12, 27), R.string.release_notes_0_17_2),
     Release("0.17.1", LocalDate.of(2026, 12, 26), R.string.release_notes_0_17_1),
     Release("0.17.0", LocalDate.of(2026, 12, 25), R.string.release_notes_0_17_0),

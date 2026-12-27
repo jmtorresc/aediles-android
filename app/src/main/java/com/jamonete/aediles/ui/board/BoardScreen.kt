@@ -179,6 +179,7 @@ import com.jamonete.aediles.core.Background
 import com.jamonete.aediles.core.PresenceViewer
 import com.jamonete.aediles.ui.common.UserAvatar
 import com.jamonete.aediles.ui.theme.BoardTheme
+import com.jamonete.aediles.ui.theme.LocalListTabs
 import com.jamonete.aediles.ui.theme.LocalTintBoards
 
 /**
@@ -329,6 +330,9 @@ private fun BoardContent(session: Session, boardId: String, onBack: () -> Unit) 
     // a la vez, cada una con su «Añadir tarjeta»; en el móvil, una por página
     val window = windowWidth()
     val columnsMode = window >= WindowWidth.Medium
+    // Móvil: con las pestañas, un botón flotante añade a la lista que se ve; sin ellas (Ajustes),
+    // cada lista lleva su «Añadir tarjeta» al pie, como en columnas
+    val listTabs = LocalListTabs.current
     val columnWidth = if (window >= WindowWidth.Large) 320.dp else 296.dp
     val row = rememberLazyListState()
     val overviewRow = rememberLazyListState()
@@ -586,7 +590,7 @@ private fun BoardContent(session: Session, boardId: String, onBack: () -> Unit) 
                 StatusBanner(session)
                 if (board.isTemplate && board.closedAt == null) TemplateBanner { dialog = "copy" }
                 if (filterOpen) BoardFilterBar(filter, boardLabels) { filter = it }
-                if (!columnsMode && loaded && lists.isNotEmpty()) {
+                if (!columnsMode && listTabs && loaded && lists.isNotEmpty()) {
                     PrimaryScrollableTabRow(selectedTabIndex = pager.currentPage.coerceAtMost(pageCount - 1), edgePadding = 8.dp) {
                         lists.forEachIndexed { index, list ->
                             Tab(
@@ -616,8 +620,9 @@ private fun BoardContent(session: Session, boardId: String, onBack: () -> Unit) 
             }
         },
         floatingActionButton = {
-            // En columnas cada lista tiene su «Añadir tarjeta»: el botón flotante no sabría a cuál
-            if (!columnsMode && canEdit && currentList != null && drag.card == null) {
+            // En columnas cada lista tiene su «Añadir tarjeta»: el botón flotante no sabría a cuál.
+            // Tampoco lo hay en el móvil sin pestañas, donde va al pie de cada lista
+            if (!columnsMode && listTabs && canEdit && currentList != null && drag.card == null) {
                 val label = stringResource(R.string.add_card)
                 ExtendedFloatingActionButton(
                     onClick = { addingCardTo = currentList.id },
@@ -675,6 +680,9 @@ private fun BoardContent(session: Session, boardId: String, onBack: () -> Unit) 
                     allCards = allCards,
                     headers = headers,
                     filtering = filtering,
+                    footer = !listTabs,
+                    composing = composing,
+                    onCompose = { listId -> composing = listId },
                     onMoveList = { list, delta ->
                         val index = lists.indexOf(list) + delta
                         if (moveList(list, index)) scope.launch { pager.animateScrollToPage(index) }
@@ -755,6 +763,10 @@ private fun BoardPager(
     allCards: Map<String, List<Card>>,
     headers: Map<String, ListHeaderInfo>,
     filtering: Boolean,
+    /** Sin pestañas: «Añadir tarjeta» al pie de cada lista en vez del botón flotante. */
+    footer: Boolean,
+    composing: String?,
+    onCompose: (String?) -> Unit,
     onMoveList: (BoardList, Int) -> Unit,
     onMoveCard: (String, String, Int) -> Unit,
 ) {
@@ -777,8 +789,9 @@ private fun BoardPager(
                 header = headers[list.id],
                 filtering = filtering,
                 columns = false,
-                composing = false,
-                onCompose = {},
+                footer = footer,
+                composing = footer && composing == list.id,
+                onCompose = { open -> onCompose(if (open) list.id else null) },
                 onOpen = actions.openCard,
                 onMoveList = { delta -> onMoveList(list, delta) },
                 onMoveCard = onMoveCard,
@@ -1154,6 +1167,8 @@ private fun ListColumn(
     modifier: Modifier = Modifier,
     /** Plegar la lista (solo en columnas). */
     onCollapse: (() -> Unit)? = null,
+    /** «Añadir tarjeta» al pie de la lista: en columnas y en el móvil sin pestañas. */
+    footer: Boolean = columns,
 ) {
     val resources = LocalResources.current
     val actions = LocalActions.current
@@ -1236,11 +1251,11 @@ private fun ListColumn(
             }
             LazyColumn(
                 state = state,
-                contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 4.dp, bottom = if (columns) 8.dp else 96.dp),
+                contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 4.dp, bottom = if (footer) 8.dp else 96.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
-                    // En columnas la lista mide lo que sus tarjetas, hasta llenar la altura y dejar sitio al pie
-                    .then(if (columns) Modifier.weight(1f, fill = false) else Modifier)
+                    // Con pie, la lista mide lo que sus tarjetas, hasta llenar la altura y dejarle sitio
+                    .then(if (footer) Modifier.weight(1f, fill = false) else Modifier)
                     .onGloballyPositioned { drag.bodies[list.id] = it.boundsInRoot() },
             ) {
                 itemsIndexed(cards, key = { _, card -> card.id }) { index, card ->
@@ -1292,7 +1307,7 @@ private fun ListColumn(
                     }
                 }
             }
-            if (columns && canEdit) AddCardFooter(session, list.id, composing, onCompose)
+            if (footer && canEdit) AddCardFooter(session, list.id, composing, onCompose)
         }
     }
     if (renaming) {

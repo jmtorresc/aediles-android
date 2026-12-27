@@ -1,0 +1,2 @@
+In Settings you can hide the list tabs on phones; each list then has its own “Add card” button at the bottom.
+Aediles has a new icon: a Roman aedile with his board, in bronze and green.

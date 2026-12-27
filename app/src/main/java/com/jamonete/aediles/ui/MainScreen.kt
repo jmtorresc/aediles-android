@@ -88,6 +88,7 @@ import com.jamonete.aediles.ui.notifications.NotificationsScreen
 import com.jamonete.aediles.ui.planner.PlannerScreen
 import com.jamonete.aediles.ui.search.SearchScreen
 import com.jamonete.aediles.ui.theme.BoardTheme
+import com.jamonete.aediles.ui.theme.LocalListTabs
 import com.jamonete.aediles.ui.theme.LocalTintBoards
 import com.jamonete.aediles.ui.settings.LicensesScreen
 import com.jamonete.aediles.ui.settings.SettingsScreen
@@ -223,6 +224,7 @@ fun MainScreen(graph: AppGraph, session: Session, incoming: MainActivity.Incomin
     paneCard?.let { lastPaneCard[0] = it }
 
     val tintBoards by graph.settings.tintBoards.collectAsStateWithLifecycle(false)
+    val listTabs by graph.settings.listTabs.collectAsStateWithLifecycle(true)
     // El tablero que se está viendo: con la interfaz teñida, su tarjeta (hoja o panel) lleva su tono
     val entry by nav.currentBackStackEntryAsState()
     val shownBoard = entry?.takeIf { it.destination.hasRoute<BoardRoute>() }?.toRoute<BoardRoute>()?.id
@@ -232,6 +234,7 @@ fun MainScreen(graph: AppGraph, session: Session, incoming: MainActivity.Incomin
         LocalBackgroundImages provides session.backgrounds,
         LocalCoverImages provides session.covers,
         LocalTintBoards provides tintBoards,
+        LocalListTabs provides listTabs,
     ) {
         Row(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) { Screens(graph, session, nav, tab, { tab = it }, focusCapture) }

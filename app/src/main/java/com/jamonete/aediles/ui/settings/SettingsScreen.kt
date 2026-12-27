@@ -98,6 +98,7 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
     val scope = rememberCoroutineScope()
     val deviceNotifications by graph.settings.notifications.collectAsStateWithLifecycle(true)
     val tintBoards by graph.settings.tintBoards.collectAsStateWithLifecycle(false)
+    val listTabs by graph.settings.listTabs.collectAsStateWithLifecycle(true)
     val lockEnabled by graph.appLock.enabled.collectAsStateWithLifecycle()
     val lockAvailable = remember { graph.appLock.available() }
     val config by session.configState.collectAsStateWithLifecycle()
@@ -213,6 +214,15 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
                     supportingContent = { Text(stringResource(R.string.tint_boards_description)) },
                     trailingContent = { Switch(checked = tintBoards, onCheckedChange = null) },
                     modifier = Modifier.toggleable(value = tintBoards, role = Role.Switch) { scope.launch { graph.settings.setTintBoards(it) } },
+                )
+            }
+            item {
+                // Del dispositivo: solo cambia el tablero en el móvil (en columnas no hay pestañas)
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.list_tabs)) },
+                    supportingContent = { Text(stringResource(R.string.list_tabs_description)) },
+                    trailingContent = { Switch(checked = listTabs, onCheckedChange = null) },
+                    modifier = Modifier.toggleable(value = listTabs, role = Role.Switch) { scope.launch { graph.settings.setListTabs(it) } },
                 )
             }
             if (Build.VERSION.SDK_INT >= 33) {

@@ -15,8 +15,8 @@ android {
         applicationId = "com.jamonete.aediles"
         minSdk = 26
         targetSdk = 36
-        versionCode = 23
-        versionName = "0.17.2"
+        versionCode = 24
+        versionName = "0.18.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Esquema de la redirección OAuth (Api/config/aediles.php: com.jamonete.aediles:/oauth/callback)
         manifestPlaceholders["appAuthRedirectScheme"] = "com.jamonete.aediles"

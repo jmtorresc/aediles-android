@@ -19,6 +19,9 @@ import kotlin.math.sin
 /** Preferencia del dispositivo «Teñir la interfaz con el fondo del tablero» (Ajustes). */
 val LocalTintBoards = compositionLocalOf { false }
 
+/** Preferencia del dispositivo «Pestañas de las listas» (Ajustes): solo cuenta en el móvil. */
+val LocalListTabs = compositionLocalOf { true }
+
 /**
  * Tiñe la interfaz con el fondo del tablero mientras se ve, como la ventana teñida del escritorio
  * (docs/personalizacion.md#fondos-de-tablero): un esquema de Material 3 generado a partir del color
