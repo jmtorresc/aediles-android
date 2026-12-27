@@ -151,7 +151,7 @@ fun LoginScreen(graph: AppGraph, reason: AppGraph.Reason?) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Image(painterResource(R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(160.dp))
+        Image(painterResource(R.drawable.emblem), contentDescription = null, modifier = Modifier.size(108.dp))
         Text(stringResource(R.string.welcome_title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         Spacer(Modifier.size(8.dp))
         Text(

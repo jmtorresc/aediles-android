@@ -103,7 +103,7 @@ fun TermsScreen(session: Session, onSignOut: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Image(painterResource(R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(128.dp))
+        Image(painterResource(R.drawable.emblem), contentDescription = null, modifier = Modifier.size(88.dp))
         Text(
             stringResource(R.string.terms_title),
             style = MaterialTheme.typography.headlineMedium,

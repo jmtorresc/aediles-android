@@ -28,8 +28,8 @@ def icon(size: int) -> Image.Image:
     background = re.search(r'name="ic_launcher_background">(#[0-9A-Fa-f]{6})<', (RES / 'values' / 'ic_launcher.xml').read_text())
     canvas = Image.new('RGBA', (size, size), hex_color(background.group(1)) + (255,))
     foreground = Image.open(RES / 'mipmap-xxxhdpi' / 'ic_launcher_foreground.png').convert('RGBA')
-    # El emblema ocupa los 72 dp centrales de los 108 de la capa: se recorta a 80 dp para que
-    # en la ficha llene el icono (90 %) en vez de quedarse en dos tercios.
+    # La figura ocupa unos 58 dp de los 108 de la capa: se recorta a los 80 dp centrales para
+    # que en la ficha llene el icono en vez de quedarse pequeña.
     margin = round(foreground.width * 14 / 108)
     foreground = foreground.crop((margin, margin, foreground.width - margin, foreground.height - margin))
     canvas.alpha_composite(foreground.resize((size, size), Image.LANCZOS))
