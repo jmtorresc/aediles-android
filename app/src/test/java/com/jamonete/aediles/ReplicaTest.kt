@@ -264,6 +264,47 @@ class ReplicaTest {
     }
 
     @Test
+    fun `un aviso descartado desaparece al momento y vuelve si el servidor no lo borra`() {
+        val saved = mutableMapOf<String, String>()
+        val store = object : ReplicaStore by ReplicaStore.None {
+            override fun put(kind: String, id: String, json: String) { saved[id] = json }
+            override fun delete(kind: String, id: String) { saved.remove(id) }
+            override fun batch(block: () -> Unit) = block()
+        }
+        val fromServer = listOf(json("""{"id":"n1","type":"card.comment"}"""), json("""{"id":"n2","type":"card.comment"}"""))
+        val r = Replica(store)
+        r.setNotifications(fromServer)
+        r.takeChanges()
+        val removed = r.dismissNotifications("n1")
+        assertEquals(listOf("n1"), removed.map { it.id })
+        assertEquals(setOf("n2"), r.notifications.keys)
+        assertEquals(setOf("n2"), saved.keys)
+        assertTrue(r.takeChanges().notifications)
+        // Una lista pedida antes de que el servidor lo borre no lo devuelve
+        r.setNotifications(fromServer)
+        assertEquals(setOf("n2"), r.notifications.keys)
+        // La petición falla: vuelve
+        r.restoreNotifications(removed)
+        assertEquals(setOf("n1", "n2"), r.notifications.keys)
+        assertEquals(setOf("n1", "n2"), saved.keys)
+        // Descartar todos, y el servidor los borra
+        assertEquals(2, r.dismissNotifications(null).size)
+        r.dismissalSent(listOf("n1", "n2"))
+        assertTrue(r.notifications.isEmpty() && saved.isEmpty())
+        assertTrue(r.dismissNotifications(null).isEmpty())
+    }
+
+    @Test
+    fun `el borrado de un aviso que llega por la sincronización lo quita`() {
+        val r = Replica()
+        r.setNotifications(listOf(json("""{"id":"n1","type":"card.comment"}""")))
+        r.takeChanges()
+        r.applyChange(change("notification", "n1", null, op = "delete", scope = Scope("user", "u1")))
+        assertTrue(r.notifications.isEmpty())
+        assertTrue(r.takeChanges().notifications)
+    }
+
+    @Test
     fun `los avisos leídos sin conexión siguen leídos y pendientes hasta que el servidor lo sabe`() {
         val saved = mutableMapOf<String, String?>()
         val store = object : ReplicaStore by ReplicaStore.None {

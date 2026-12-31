@@ -20,15 +20,15 @@ class Settings(private val context: Context) {
 
     val notifications: Flow<Boolean> = context.dataStore.data.map { it[notificationsKey] ?: true }
 
-    /** Teñir la interfaz con el fondo del tablero que se ve (desactivado por defecto). */
-    val tintBoards: Flow<Boolean> = context.dataStore.data.map { it[tintBoardsKey] ?: false }
+    /** Teñir la interfaz con el fondo del tablero que se ve (activado por defecto). */
+    val tintBoards: Flow<Boolean> = context.dataStore.data.map { it[tintBoardsKey] ?: true }
     suspend fun setTintBoards(value: Boolean) = context.dataStore.edit { it[tintBoardsKey] = value }
 
     /**
-     * Pestañas con las listas encima del tablero en el móvil (activadas por defecto). Sin ellas,
+     * Pestañas con las listas encima del tablero en el móvil (desactivadas por defecto). Sin ellas,
      * cada lista lleva su «Añadir tarjeta» al pie, como en columnas.
      */
-    val listTabs: Flow<Boolean> = context.dataStore.data.map { it[listTabsKey] ?: true }
+    val listTabs: Flow<Boolean> = context.dataStore.data.map { it[listTabsKey] ?: false }
     suspend fun setListTabs(value: Boolean) = context.dataStore.edit { it[listTabsKey] = value }
 
     suspend fun server(): String? = context.dataStore.data.first()[serverKey]

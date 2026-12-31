@@ -97,8 +97,8 @@ fun SettingsScreen(graph: AppGraph, session: Session, onLicenses: () -> Unit, on
     val actions = LocalActions.current
     val scope = rememberCoroutineScope()
     val deviceNotifications by graph.settings.notifications.collectAsStateWithLifecycle(true)
-    val tintBoards by graph.settings.tintBoards.collectAsStateWithLifecycle(false)
-    val listTabs by graph.settings.listTabs.collectAsStateWithLifecycle(true)
+    val tintBoards by graph.settings.tintBoards.collectAsStateWithLifecycle(true)
+    val listTabs by graph.settings.listTabs.collectAsStateWithLifecycle(false)
     val lockEnabled by graph.appLock.enabled.collectAsStateWithLifecycle()
     val lockAvailable = remember { graph.appLock.available() }
     val config by session.configState.collectAsStateWithLifecycle()

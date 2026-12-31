@@ -395,6 +395,10 @@ class Api(
     suspend fun readNotification(id: String?) {
         json("POST", if (id == null) "notifications/read" else "notifications/$id/read")
     }
+    /** Descarta (borra) un aviso o todos los de la cuenta (`null`). */
+    suspend fun dismissNotification(id: String?) {
+        json("DELETE", if (id == null) "notifications" else "notifications/$id")
+    }
     suspend fun archived(boardId: String, what: String): List<JsonObject> = page(json("GET", "boards/$boardId/archived-$what"))
 
     // ---- Cuenta y sesiones ----

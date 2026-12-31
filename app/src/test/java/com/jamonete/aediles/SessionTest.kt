@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.jamonete.aediles.core.Replica
+import com.jamonete.aediles.data.ApiException
 import com.jamonete.aediles.data.Session
 import com.jamonete.aediles.data.StoredSession
 import com.jamonete.aediles.data.Tokens
@@ -27,6 +28,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -85,6 +87,46 @@ class SessionTest {
             delay(300)
             // Ni la cola de Ana ni su cursor han llegado al servidor con el token de Berta
             assertTrue(requests.toString(), requests.none { it.startsWith("/api/v1/sync/ops") || "cursor=5" in it })
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `un aviso descartado vuelve si el servidor no lo borra`() = runBlocking {
+        val refuse = AtomicBoolean(true)
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                requests += request.method + " " + request.url.encodedPath
+                return if (refuse.get()) MockResponse(code = 403, body = """{"message":"No puedes"}""") else MockResponse(code = 204)
+            }
+        }
+        val replica = Replica().apply {
+            load(emptyList(), emptyList(), mapOf("cursor" to "5", "me" to """{"id":"u1","name":"Ana"}"""))
+            setNotifications(
+                listOf("n1", "n2").map { AppJson.parseToJsonElement("""{"id":"$it","type":"card.comment"}""").jsonObject },
+            )
+            takeChanges()
+        }
+        val scope = CoroutineScope(coroutineContext + SupervisorJob())
+        val stored = StoredSession(server.url("/").toString(), "android-client", Tokens("a1", "r1", System.currentTimeMillis() / 1000 + 3600))
+        val session = Session(ApplicationProvider.getApplicationContext<Context>(), stored, replica, OkHttpClient(), scope) { }
+        try {
+            try {
+                session.dismissNotifications("n1")
+                fail("Debería fallar")
+            } catch (e: ApiException) {
+                assertEquals("No puedes", e.message)
+            }
+            assertEquals(setOf("n1", "n2"), replica.notifications.keys)
+            refuse.set(false)
+            assertEquals(listOf("n1"), session.dismissNotifications("n1"))
+            assertEquals(listOf("n2"), session.dismissNotifications(null))
+            assertTrue(replica.notifications.isEmpty())
+            assertEquals(
+                listOf("DELETE /api/v1/notifications/n1", "DELETE /api/v1/notifications/n1", "DELETE /api/v1/notifications"),
+                requests.toList(),
+            )
         } finally {
             scope.cancel()
         }

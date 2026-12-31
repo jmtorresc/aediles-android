@@ -13,15 +13,23 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -30,7 +38,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -47,6 +57,7 @@ import com.jamonete.aediles.data.Notifier
 import com.jamonete.aediles.data.Session
 import com.jamonete.aediles.ui.LocalActions
 import com.jamonete.aediles.ui.LocalSnackbar
+import com.jamonete.aediles.ui.common.ConfirmDialog
 import com.jamonete.aediles.ui.common.EmptyState
 import com.jamonete.aediles.ui.common.StatusBanner
 import com.jamonete.aediles.ui.common.TopBarActions
@@ -89,6 +100,29 @@ fun NotificationsScreen(session: Session) {
         }
     }
 
+    var confirmDismissAll by rememberSaveable { mutableStateOf(false) }
+
+    /** Descarta un aviso o todos (`null`): desaparecen al momento y, si el servidor no los borra, vuelven. */
+    fun dismiss(id: String?) {
+        scope.launch {
+            try {
+                session.dismissNotifications(id).forEach { Notifier.cancel(context, it) }
+            } catch (e: ApiException) {
+                actions.showMessage(if (e.isTransient) resources.getString(R.string.needs_connection) else e.message.orEmpty(), null)
+            }
+        }
+    }
+
+    if (confirmDismissAll) {
+        ConfirmDialog(
+            title = stringResource(R.string.dismiss_all_question),
+            text = stringResource(R.string.dismiss_all_description),
+            confirm = stringResource(R.string.dismiss),
+            onConfirm = { dismiss(null) },
+            onDismiss = { confirmDismissAll = false },
+        )
+    }
+
     Scaffold(
         topBar = {
             Column {
@@ -96,6 +130,11 @@ fun NotificationsScreen(session: Session) {
                     title = { Text(stringResource(R.string.notifications)) },
                     actions = {
                         if (unread > 0) TextButton(onClick = { session.markRead(null) }) { Text(stringResource(R.string.mark_all_read)) }
+                        if (items.isNotEmpty()) {
+                            IconButton(onClick = { confirmDismissAll = true }) {
+                                Icon(Icons.Outlined.DeleteSweep, stringResource(R.string.dismiss_all))
+                            }
+                        }
                         TopBarActions(session)
                     },
                 )
@@ -113,6 +152,18 @@ fun NotificationsScreen(session: Session) {
                 val isUnread = n.readAt == null
                 val invitation = n.invitation?.state()
                 val unreadLabel = stringResource(R.string.unread)
+                val swipe = rememberSwipeToDismissBoxState()
+                SwipeToDismissBox(
+                    state = swipe,
+                    backgroundContent = {
+                        Box(
+                            contentAlignment = if (swipe.dismissDirection == SwipeToDismissBoxValue.EndToStart) Alignment.CenterEnd else Alignment.CenterStart,
+                            modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer).padding(horizontal = 24.dp),
+                        ) { Icon(Icons.Outlined.Delete, null, tint = MaterialTheme.colorScheme.onErrorContainer) }
+                    },
+                    onDismiss = { dismiss(n.id) },
+                    modifier = Modifier.animateItem(),
+                ) {
                 ListItem(
                     headlineContent = { Text(notificationText(resources, n)) },
                     supportingContent = {
@@ -131,8 +182,12 @@ fun NotificationsScreen(session: Session) {
                     },
                     leadingContent = { n.actor?.let { UserAvatar(it, size = 40.dp, decorative = true) } },
                     trailingContent = {
-                        if (isUnread) {
-                            Box(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary, CircleShape).semantics { contentDescription = unreadLabel })
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (isUnread) {
+                                Box(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary, CircleShape).semantics { contentDescription = unreadLabel })
+                            }
+                            // Lo mismo que deslizar el aviso, sin gesto
+                            IconButton(onClick = { dismiss(n.id) }) { Icon(Icons.Filled.Close, stringResource(R.string.dismiss_notification)) }
                         }
                     },
                     colors = ListItemDefaults.colors(
@@ -146,6 +201,7 @@ fun NotificationsScreen(session: Session) {
                         }
                     },
                 )
+                }
             }
         }
     }

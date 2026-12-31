@@ -347,6 +347,19 @@ class ApiTest {
     }
 
     @Test
+    fun `descartar un aviso o todos borra en el servidor`() = runBlocking {
+        val client = api(Tokens("a1", "r1", now() + 3600))
+        server.enqueue(MockResponse(code = 204))
+        server.enqueue(MockResponse(code = 204))
+        client.dismissNotification("01a24841-ac22-7f89-b2db-3883b4cb84e2")
+        client.dismissNotification(null)
+        val one = server.takeRequest()
+        assertEquals("DELETE /api/v1/notifications/01a24841-ac22-7f89-b2db-3883b4cb84e2", one.method + " " + one.url.encodedPath)
+        val all = server.takeRequest()
+        assertEquals("DELETE /api/v1/notifications", all.method + " " + all.url.encodedPath)
+    }
+
+    @Test
     fun `la consulta del delta va como parámetros`() = runBlocking {
         server.enqueue(MockResponse(body = """{"changes":[],"cursor":7,"has_more":false}"""))
         api(Tokens("a1", "r1", now() + 3600)).delta(5)

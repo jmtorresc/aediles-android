@@ -23,6 +23,7 @@ import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -643,6 +644,40 @@ class Session(
         }
         replica.readsSent(ids)
         return true
+    }
+
+    /**
+     * Descarta un aviso o todos (`null`): desaparecen al momento y se borran en el servidor. Si la
+     * petición falla vuelven a aparecer y se lanza el error; hace falta conexión, no se reintenta.
+     * Devuelve los ids descartados. La petición va en el ámbito de la sesión, para que los avisos
+     * vuelvan aunque quien llama ya no esté.
+     */
+    suspend fun dismissNotifications(id: String?): List<String> {
+        if (signedOut || unverified) return emptyList()
+        val removed = apply { dismissNotifications(id) }
+        if (removed.isEmpty()) return emptyList()
+        val ids = removed.map { it.id }
+        val error = scope.async {
+            val error = try {
+                api.dismissNotification(id)
+                null
+            } catch (e: ApiException) {
+                // Si el aviso ya no existe en el servidor, descartado está
+                if (e is ApiException.Http && e.status == 404 && e.fromApi) null else e
+            }
+            if (error == null) {
+                replica.dismissalSent(ids)
+            } else {
+                this@Session.apply { restoreNotifications(removed) }
+                if (error.isTransient) {
+                    setConnection(Connection.Offline)
+                    scheduleRetry()
+                }
+            }
+            error
+        }.await()
+        if (error != null) throw error
+        return ids
     }
 
     /** Reenvía los avisos leídos sin conexión. */

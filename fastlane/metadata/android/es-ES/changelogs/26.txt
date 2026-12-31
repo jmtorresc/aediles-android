@@ -1,0 +1,2 @@
+Descarta avisos deslizándolos o con su ✕, o todos a la vez, para que no vuelvan a aparecer.
+Los tableros tiñen la interfaz con su fondo y muestran sus listas sin pestañas por defecto; se cambia en Ajustes.

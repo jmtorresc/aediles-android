@@ -1,0 +1,2 @@
+Dismiss notifications by swiping them or with their ✕, or all at once, so they no longer appear.
+Boards tint the interface with their background and show their lists without tabs by default; change it in Settings.

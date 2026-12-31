@@ -165,6 +165,7 @@ class Replica(private val store: ReplicaStore = ReplicaStore.None) {
         loadedBoards.clear()
         view.clear()
         pendingReads.clear()
+        dismissing.clear()
         queue.clear()
         deferred.clear()
         changes = Changes(structure = true, inbox = true, notifications = true, queue = true)
@@ -700,6 +701,8 @@ class Replica(private val store: ReplicaStore = ReplicaStore.None) {
             values.forEach { upsert("notification", it, true) }
             // Los leídos aquí que el servidor aún no sabe siguen leídos
             pendingReads.forEach { setRead(it, now()) }
+            // Los que se están descartando no vuelven con una lista pedida antes de que el servidor los borre
+            dismissing.forEach { id -> notifications.remove(id)?.let { store.delete("notification", id) } }
         }
         changes.notifications = true
     }
@@ -736,6 +739,48 @@ class Replica(private val store: ReplicaStore = ReplicaStore.None) {
     /** El servidor ya sabe que esos avisos están leídos (o ya no existen). */
     fun readsSent(ids: Collection<String>) {
         if (pendingReads.removeAll(ids.toSet())) savePendingReads()
+    }
+
+    /** Avisos descartados aquí cuya petición al servidor aún no ha terminado. */
+    private val dismissing = mutableSetOf<String>()
+
+    /**
+     * Quita un aviso o todos (`null`) al descartarlos, antes de que el servidor conteste (la
+     * petición la hace quien llama, que termina con [dismissalSent] o [restoreNotifications]).
+     * Devuelve los que ha quitado, para poder devolverlos si la petición falla.
+     */
+    fun dismissNotifications(id: String?): List<AppNotification> {
+        val removed = if (id != null) listOfNotNull(notifications[id]) else notifications.values.toList()
+        if (removed.isEmpty()) return removed
+        store.batch {
+            removed.forEach {
+                notifications.remove(it.id)
+                store.delete("notification", it.id)
+            }
+        }
+        dismissing += removed.map { it.id }
+        changes.notifications = true
+        return removed
+    }
+
+    /** El servidor ya ha borrado esos avisos (o ya no existían): tampoco queda nada que marcar como leído. */
+    fun dismissalSent(ids: Collection<String>) {
+        dismissing -= ids.toSet()
+        readsSent(ids)
+    }
+
+    /** Devuelve los avisos que no se han podido descartar. */
+    fun restoreNotifications(items: List<AppNotification>) {
+        dismissing -= items.map { it.id }.toSet()
+        val missing = items.filter { it.id !in notifications }
+        if (missing.isEmpty()) return
+        store.batch {
+            missing.forEach {
+                notifications[it.id] = it
+                store.put("notification", it.id, AppJson.encodeToString(AppNotification.serializer(), it))
+            }
+        }
+        changes.notifications = true
     }
 
     // ---- Cola de operaciones -----------------------------------------------------------------

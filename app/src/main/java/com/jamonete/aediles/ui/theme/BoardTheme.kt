@@ -17,10 +17,10 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 /** Preferencia del dispositivo «Teñir la interfaz con el fondo del tablero» (Ajustes). */
-val LocalTintBoards = compositionLocalOf { false }
+val LocalTintBoards = compositionLocalOf { true }
 
 /** Preferencia del dispositivo «Pestañas de las listas» (Ajustes): solo cuenta en el móvil. */
-val LocalListTabs = compositionLocalOf { true }
+val LocalListTabs = compositionLocalOf { false }
 
 /**
  * Tiñe la interfaz con el fondo del tablero mientras se ve, como la ventana teñida del escritorio

@@ -223,8 +223,8 @@ fun MainScreen(graph: AppGraph, session: Session, incoming: MainActivity.Incomin
     val lastPaneCard = remember { arrayOfNulls<String>(1) }
     paneCard?.let { lastPaneCard[0] = it }
 
-    val tintBoards by graph.settings.tintBoards.collectAsStateWithLifecycle(false)
-    val listTabs by graph.settings.listTabs.collectAsStateWithLifecycle(true)
+    val tintBoards by graph.settings.tintBoards.collectAsStateWithLifecycle(true)
+    val listTabs by graph.settings.listTabs.collectAsStateWithLifecycle(false)
     // El tablero que se está viendo: con la interfaz teñida, su tarjeta (hoja o panel) lleva su tono
     val entry by nav.currentBackStackEntryAsState()
     val shownBoard = entry?.takeIf { it.destination.hasRoute<BoardRoute>() }?.toRoute<BoardRoute>()?.id
