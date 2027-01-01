@@ -4,6 +4,8 @@ Aplicación nativa de Aediles: Kotlin, Jetpack Compose y Material 3 (color diná
 
 Aediles es un gestor de tareas en tableros, para una persona o un equipo. Tiene tres aplicaciones, las tres software libre: [Android](https://github.com/jmtorresc/aediles-android), [GNOME y Windows](https://github.com/jmtorresc/aediles-desktop) y [web](https://github.com/jmtorresc/aediles-web). Todas se conectan a un servidor de Aediles, cuyo código no es público.
 
+Este es uno de los cuatro repositorios de Aediles: el del servidor (API, despliegue y documentación, no público) y uno por aplicación. Para desarrollar, este se clona dentro del repositorio del servidor con el nombre `Android`, junto a `Web` y `Desktop`. Las rutas `docs/…`, `Api/…`, `Web/…` y `Desktop/…` que aparecen en este documento y en los comentarios del código se refieren a esa disposición: `docs/` y `Api/` son del servidor, y las otras dos, de las demás aplicaciones. Los cambios de esta aplicación se confirman, se etiquetan (`android-vX.Y.Z`) y se suben aquí.
+
 ## Organización
 
 | Carpeta (`app/src/main/java/com/jamonete/aediles/`) | Contenido |
@@ -18,7 +20,7 @@ La lógica de sincronización es la de la web y el escritorio (docs/sincronizaci
 
 ## Desarrollo
 
-Hace falta el JDK 21 o posterior, el SDK de Android con la plataforma 37 (`compileSdk` 37.2) y la API en marcha (`docker compose up -d` en la raíz). En `local.properties` va la ruta del SDK (`sdk.dir=…`), que no se versiona.
+Hace falta el JDK 21 o posterior, el SDK de Android con la plataforma 37 (`compileSdk` 37.2) y la API en marcha (`docker compose up -d` en el repositorio del servidor). En `local.properties` va la ruta del SDK (`sdk.dir=…`), que no se versiona.
 
 ```bash
 build-aux/build-apk.sh --install
@@ -117,6 +119,13 @@ adb install -r app/build/outputs/apk/qa/app-qa.apk
 
 ```bash
 AEDILES_KEYSTORE=~/claves/aediles-publicacion.jks build-aux/build-apk.sh release --aab --check
+```
+
+6. Commit, etiqueta y subida, en este repositorio:
+
+```bash
+git tag -a android-vX.Y.Z -m "Aediles para Android X.Y.Z"
+git push origin main android-vX.Y.Z
 ```
 
 ## Licencia
