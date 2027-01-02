@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Bronce del campo del emblema (docs/diseno.md#marca-y-logotipo) -->
-    <color name="ic_launcher_background">#C98029</color>
+    <!-- Verde del campo del emblema (docs/diseno.md#marca-y-logotipo) -->
+    <color name="ic_launcher_background">#22361F</color>
 </resources>

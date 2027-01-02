@@ -28,8 +28,8 @@ def icon(size: int) -> Image.Image:
     background = re.search(r'name="ic_launcher_background">(#[0-9A-Fa-f]{6})<', (RES / 'values' / 'ic_launcher.xml').read_text())
     canvas = Image.new('RGBA', (size, size), hex_color(background.group(1)) + (255,))
     foreground = Image.open(RES / 'mipmap-xxxhdpi' / 'ic_launcher_foreground.png').convert('RGBA')
-    # El tablero ocupa 48 dp de los 108 de la capa: se recorta a los 72 dp centrales, los que
-    # enseña un lanzador, para que en la ficha no se quede pequeño.
+    # La figura está encajada en el círculo de 72 dp de los 108 de la capa: se recorta a los 72 dp centrales, los que
+    # enseña un lanzador, para que en la ficha no se quede pequeña.
     margin = round(foreground.width * 18 / 108)
     foreground = foreground.crop((margin, margin, foreground.width - margin, foreground.height - margin))
     canvas.alpha_composite(foreground.resize((size, size), Image.LANCZOS))
@@ -46,7 +46,7 @@ def rounded(image: Image.Image, radius: int) -> Image.Image:
 
 def feature_graphic() -> Image.Image:
     width, height = 1024, 500
-    top, bottom = hex_color('#4d5f28'), hex_color('#2f3b14')
+    top, bottom = hex_color('#faf8f0'), hex_color('#ded7c3')
     graphic = Image.new('RGBA', (width, height))
     draw = ImageDraw.Draw(graphic)
     for y in range(height):
@@ -65,7 +65,7 @@ def feature_graphic() -> Image.Image:
     font.set_variation_by_name('Bold')
     text = 'Aediles'
     box = draw.textbbox((0, 0), text, font=font)
-    draw.text((x + size + 70, (height - (box[3] - box[1])) // 2 - box[1]), text, font=font, fill=(255, 255, 255, 255))
+    draw.text((x + size + 70, (height - (box[3] - box[1])) // 2 - box[1]), text, font=font, fill=hex_color('#22361f') + (255,))
     return graphic.convert('RGB')
 
 
